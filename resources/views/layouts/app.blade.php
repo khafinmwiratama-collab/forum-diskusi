@@ -19,14 +19,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">F</div>
-                    <a href="{{ route('threads.index') }}" class="text-xl font-bold text-gray-900">Forum Diskusi</a>
+                    <img src="{{ asset('images/gades-logo.svg') }}" alt="Gades Team" class="h-10 w-10 rounded-lg">
+                    <a href="{{ route('threads.index') }}" class="text-xl font-bold text-gray-900">Gades Team</a>
                 </div>
 
                 <div class="hidden md:flex items-center space-x-4">
                     @auth
                         @if(Auth::user()->isAdmin())
-                            <a href="{{ route('admin.index') }}" class="px-4 py-2 text-gray-700 hover:text-blue-600 transition">Admin</a>
+                            <a href="{{ route('dashboard') }}" class="px-4 py-2 text-gray-700 hover:text-blue-600 transition">Dashboard</a>
                         @endif
                         <span class="text-gray-700">{{ Auth::user()->name }}</span>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
@@ -63,7 +63,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <p class="text-center text-gray-500">© 2025 Forum Diskusi Pemrograman. All rights reserved.</p>
+            <p class="text-center text-gray-500">© 2025 Forum Diskusi Pemrograman. Kelompok GADES.</p>
         </div>
     </footer>
 </body>

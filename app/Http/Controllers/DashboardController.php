@@ -2,22 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Thread;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     /**
-     * Show the dashboard.
+     * Show the dashboard with threads list.
      */
     public function index(): View
     {
-        $data = [
-            'total_users' => 1250,
-            'total_posts' => 3840,
-            'total_comments' => 9200,
-            'active_users' => 456,
-        ];
+        $threads = Thread::with('author')
+            ->withCount('comments')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
 
-        return view('dashboard', $data);
+        return view('threads.index', compact('threads'));
     }
 }

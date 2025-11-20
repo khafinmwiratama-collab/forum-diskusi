@@ -11,14 +11,6 @@ use Illuminate\Support\Facades\Auth;
 class AdminController extends Controller
 {
     /**
-     * Constructor - apply admin middleware
-     */
-    public function __construct()
-    {
-        $this->middleware(['auth', 'admin']);
-    }
-
-    /**
      * Show admin dashboard
      */
     public function index()
