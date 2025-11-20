@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#f5f5f5"/>
+  
+  <!-- Logo Letter T with G -->
+  <g transform="translate(100, 100)">
+    <!-- T shape -->
+    <rect x="-35" y="-45" width="70" height="15" fill="#4a4a4a"/>
+    <rect x="-8" y="-30" width="16" height="55" fill="#4a4a4a"/>
+    
+    <!-- G circle arc -->
+    <circle cx="-25" cy="15" r="30" fill="none" stroke="#4a4a4a" stroke-width="8"/>
+    <rect x="-55" y="15" width="35" height="16" fill="#4a4a4a"/>
+    <rect x="-5" y="15" width="25" height="16" fill="#4a4a4a"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="100" y="170" font-family="Arial, sans-serif" font-size="24" font-weight="300" text-anchor="middle" fill="#333">
+    Gades Team
+  </text>
+</svg>
