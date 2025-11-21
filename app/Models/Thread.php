@@ -13,6 +13,7 @@ class Thread extends Model
         'title',
         'content',
         'author_id',
+        'image',
     ];
 
     protected $casts = [

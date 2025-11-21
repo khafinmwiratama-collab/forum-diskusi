@@ -16,7 +16,7 @@
                         <span class="text-gray-500">{{ $thread->created_at->format('d M Y H:i') }}</span>
                     </p>
                 </div>
-                @if(Auth::check() && (Auth::user()->isAdmin() || Auth::id() === $thread->author_id))
+                @if(Auth::check() && Auth::user()->isAdmin())
                     <form method="POST" action="{{ route('threads.destroy', $thread) }}" class="inline" onsubmit="return confirm('Yakin ingin menghapus thread ini?');">
                         @csrf
                         @method('DELETE')
@@ -28,6 +28,12 @@
             <div class="prose prose-sm max-w-none">
                 {!! nl2br(e($thread->content)) !!}
             </div>
+
+            @if($thread->image)
+                <div class="mt-6">
+                    <img src="{{ asset('storage/' . $thread->image) }}" alt="{{ $thread->title }}" class="w-full rounded-lg shadow-md max-h-96 object-cover">
+                </div>
+            @endif
         </div>
 
         <!-- Comments Section -->

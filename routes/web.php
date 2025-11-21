@@ -26,11 +26,11 @@ Route::get('/threads', [ThreadController::class, 'index'])->name('threads.index'
 Route::get('/threads/create', [ThreadController::class, 'create'])->middleware('auth')->name('threads.create');
 Route::post('/threads', [ThreadController::class, 'store'])->middleware('auth')->name('threads.store');
 Route::get('/threads/{thread}', [ThreadController::class, 'show'])->name('threads.show');
-Route::delete('/threads/{thread}', [ThreadController::class, 'destroy'])->middleware('auth')->name('threads.destroy');
+Route::delete('/threads/{thread}', [ThreadController::class, 'destroy'])->middleware(['auth', 'can.delete.threads'])->name('threads.destroy');
 
 // Comment Routes
 Route::post('/threads/{thread}/comments', [ThreadController::class, 'storeComment'])->middleware('auth')->name('threads.storeComment');
-Route::delete('/comments/{comment}', [ThreadController::class, 'destroyComment'])->middleware('auth')->name('threads.destroyComment');
+Route::delete('/comments/{comment}', [ThreadController::class, 'destroyComment'])->middleware(['auth', 'can.delete.comment'])->name('threads.destroyComment');
 
 // Admin Routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

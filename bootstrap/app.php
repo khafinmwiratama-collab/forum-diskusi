@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\IsAdmin::class,
+            'can.delete.threads' => \App\Http\Middleware\CanDeleteThreads::class,
+            'can.delete.comment' => \App\Http\Middleware\CanDeleteComment::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

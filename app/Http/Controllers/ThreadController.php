@@ -37,12 +37,19 @@ class ThreadController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'content' => ['required', 'string', 'min:10'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:5120'],
         ]);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('threads', 'public');
+        }
 
         Thread::create([
             'title' => $validated['title'],
             'content' => $validated['content'],
             'author_id' => Auth::id(),
+            'image' => $imagePath,
         ]);
 
         return redirect()->route('threads.index')->with('success', 'Thread berhasil dibuat!');
@@ -80,25 +87,26 @@ class ThreadController extends Controller
      */
     public function destroy(Thread $thread)
     {
-        if (Auth::user()->isAdmin() || Auth::id() === $thread->author_id) {
-            $thread->delete();
-            return redirect()->route('threads.index')->with('success', 'Thread berhasil dihapus!');
+        if (!Auth::user()->isAdmin()) {
+            return back()->with('error', 'Hanya admin yang dapat menghapus thread.');
         }
 
-        return back()->with('error', 'Anda tidak memiliki izin untuk menghapus thread ini.');
+        $thread->delete();
+        return redirect()->route('threads.index')->with('success', 'Thread berhasil dihapus!');
     }
 
     /**
-     * Delete comment (admin only)
+     * Delete comment (user bisa hapus sendiri, admin bisa hapus siapa saja)
      */
     public function destroyComment(Comment $comment)
     {
-        if (Auth::user()->isAdmin() || Auth::id() === $comment->author_id) {
-            $thread = $comment->thread;
-            $comment->delete();
-            return redirect()->route('threads.show', $thread)->with('success', 'Komentar berhasil dihapus!');
+        // User bisa menghapus komentar mereka sendiri, atau admin bisa menghapus siapa saja
+        if (!Auth::user()->isAdmin() && Auth::id() !== $comment->author_id) {
+            return back()->with('error', 'Anda hanya bisa menghapus komentar Anda sendiri.');
         }
 
-        return back()->with('error', 'Anda tidak memiliki izin untuk menghapus komentar ini.');
+        $thread = $comment->thread;
+        $comment->delete();
+        return redirect()->route('threads.show', $thread)->with('success', 'Komentar berhasil dihapus!');
     }
 }
