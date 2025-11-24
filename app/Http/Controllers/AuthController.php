@@ -28,6 +28,16 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($validated)) {
+            $user = Auth::user();
+            
+            // Check if user is blocked
+            if ($user->isBlocked()) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun Anda telah diblokir oleh administrator. Hubungi support untuk informasi lebih lanjut.',
+                ])->onlyInput('email');
+            }
+            
             $request->session()->regenerate();
             return redirect()->route('threads.index')->with('success', 'Login berhasil!');
         }

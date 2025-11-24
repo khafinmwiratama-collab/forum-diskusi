@@ -21,16 +21,22 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Thread Routes
-Route::get('/threads', [ThreadController::class, 'index'])->name('threads.index');
-Route::get('/threads/create', [ThreadController::class, 'create'])->middleware('auth')->name('threads.create');
-Route::post('/threads', [ThreadController::class, 'store'])->middleware('auth')->name('threads.store');
-Route::get('/threads/{thread}', [ThreadController::class, 'show'])->name('threads.show');
-Route::delete('/threads/{thread}', [ThreadController::class, 'destroy'])->middleware(['auth', 'can.delete.threads'])->name('threads.destroy');
+// Protected Routes
+Route::middleware('auth')->group(function () {
+    // Thread Routes
+    Route::get('/threads', [ThreadController::class, 'index'])->name('threads.index');
+    Route::get('/threads/create', [ThreadController::class, 'create'])->name('threads.create');
+    Route::post('/threads', [ThreadController::class, 'store'])->name('threads.store');
+    Route::get('/threads/{thread}', [ThreadController::class, 'show'])->name('threads.show');
+    Route::delete('/threads/{thread}', [ThreadController::class, 'destroy'])->middleware('can.delete.threads')->name('threads.destroy');
 
-// Comment Routes
-Route::post('/threads/{thread}/comments', [ThreadController::class, 'storeComment'])->middleware('auth')->name('threads.storeComment');
-Route::delete('/comments/{comment}', [ThreadController::class, 'destroyComment'])->middleware(['auth', 'can.delete.comment'])->name('threads.destroyComment');
+    // Comment Routes
+    Route::post('/threads/{thread}/comments', [ThreadController::class, 'storeComment'])->name('threads.storeComment');
+    Route::delete('/comments/{comment}', [ThreadController::class, 'destroyComment'])->middleware('can.delete.comment')->name('threads.destroyComment');
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
 
 // Admin Routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -41,6 +47,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/comments/{comment}', [AdminController::class, 'deleteComment'])->name('deleteComment');
     Route::get('/users', [AdminController::class, 'usersManagement'])->name('users');
     Route::post('/users/{user}/role', [AdminController::class, 'changeRole'])->name('changeRole');
+    Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('deleteUser');
+    Route::post('/users/{user}/block', [AdminController::class, 'blockUser'])->name('blockUser');
 });
 
 // Dashboard (keep for reference)

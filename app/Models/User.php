@@ -16,6 +16,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'is_blocked',
     ];
 
     protected $hidden = [
@@ -51,5 +52,10 @@ class User extends Authenticatable
     public function isUser()
     {
         return $this->role === 'user';
+    }
+
+    public function isBlocked()
+    {
+        return $this->is_blocked === true;
     }
 }

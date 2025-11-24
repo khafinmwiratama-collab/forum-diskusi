@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Global middleware yang run di setiap request
+        $middleware->append(\App\Http\Middleware\CheckBlocked::class);
+
         $middleware->alias([
             'admin' => \App\Http\Middleware\IsAdmin::class,
             'can.delete.threads' => \App\Http\Middleware\CanDeleteThreads::class,

@@ -94,4 +94,36 @@ class AdminController extends Controller
         $user->update(['role' => $validated['role']]);
         return back()->with('success', 'Role pengguna berhasil diubah!');
     }
+
+    /**
+     * Delete user
+     */
+    public function deleteUser(User $user)
+    {
+        if ($user->id === Auth::id()) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun diri sendiri!');
+        }
+
+        // Delete user's threads and comments
+        Thread::where('author_id', $user->id)->delete();
+        Comment::where('author_id', $user->id)->delete();
+        
+        $user->delete();
+        return back()->with('success', 'Pengguna berhasil dihapus!');
+    }
+
+    /**
+     * Block/Unblock user
+     */
+    public function blockUser(User $user)
+    {
+        if ($user->id === Auth::id()) {
+            return back()->with('error', 'Anda tidak dapat memblokir akun diri sendiri!');
+        }
+
+        $user->update(['is_blocked' => !$user->is_blocked]);
+        
+        $message = $user->is_blocked ? 'Pengguna berhasil diblokir!' : 'Pengguna berhasil diunblokir!';
+        return back()->with('success', $message);
+    }
 }
